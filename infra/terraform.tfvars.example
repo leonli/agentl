@@ -1,0 +1,13 @@
+# 复制为 terraform.tfvars（已 gitignore）并填入你自己的值
+project_id   = "your-project-id"
+region       = "us-central1"
+domain       = "l.example.com"
+admin_member = "user:admin@example.com"
+
+# 可选：域名 zone 托管在 Cloud DNS 时自动写 A 记录；否则留空，部署后手动把域名指到 output 的 lb_ip
+# dns_project_id = "your-dns-project-id"
+# dns_zone_name  = "example-com"
+
+# 可选：每日报告时间（cron + IANA 时区）
+# report_schedule  = "0 8 * * *"
+# report_time_zone = "Asia/Singapore"

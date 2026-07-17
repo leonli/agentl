@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+/* class 驱动的暗色主题：C 端 ChatApp 在根容器挂 .dark（不影响 admin） */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --g-blue: #1a73e8;
+  --g-blue-dark: #174ea6;
+}
+
+body {
+  @apply bg-white text-[#202124] antialiased;
+  font-family:
+    'Google Sans',
+    'Helvetica Neue',
+    Arial,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+}
+
+/* 聊天 markdown 基础排版（react-markdown 输出） */
+.chat-md :is(p, ul, ol, table, pre) {
+  @apply my-2;
+}
+.chat-md ul {
+  @apply list-disc pl-5;
+}
+.chat-md ol {
+  @apply list-decimal pl-5;
+}
+.chat-md table {
+  @apply w-full border-collapse text-sm;
+}
+.chat-md th {
+  @apply bg-[#1a73e8] px-2 py-1 text-left text-white;
+}
+.chat-md td {
+  @apply border border-[#dadce0] px-2 py-1 align-top;
+}
+.chat-md code {
+  @apply rounded bg-[#f1f3f4] px-1 py-0.5 text-[0.9em] text-[#174ea6];
+}
+.chat-md pre {
+  @apply overflow-x-auto rounded-lg border border-[#dadce0] bg-[#f8f9fa] p-3;
+}
+.chat-md pre code {
+  @apply bg-transparent p-0 text-[#202124];
+}
+.chat-md a {
+  @apply text-[#1a73e8] underline;
+}
+.chat-md h1,
+.chat-md h2,
+.chat-md h3 {
+  @apply mt-4 mb-2 font-semibold;
+}
+
+/* —— 暗色主题下的 markdown 配色（.dark 容器内生效） —— */
+.dark .chat-md th {
+  @apply bg-[#394457] text-[#e8eaed];
+}
+.dark .chat-md td {
+  @apply border-[#3c4043];
+}
+.dark .chat-md code {
+  @apply bg-[#2d2e30] text-[#aecbfa];
+}
+.dark .chat-md pre {
+  @apply border-[#3c4043] bg-[#1e1f20];
+}
+.dark .chat-md pre code {
+  @apply text-[#e8eaed];
+}
+.dark .chat-md a {
+  @apply text-[#8ab4f8];
+}
+/* mermaid SVG 在暗色下垫白底，保证可读性 */
+.dark [data-testid='mermaid-rendered'] {
+  @apply border-[#3c4043] bg-white;
+}

@@ -1,0 +1,33 @@
+flowchart TB
+    subgraph NET["Internet"]
+        CU["Customer users<br/>per-tenant entry URL"]
+        AD["Operator<br/>admin console"]
+    end
+
+    subgraph GCP["Google Cloud (your project)"]
+        subgraph EDGE["Edge - global external ALB"]
+            DNS@{ icon: "gcp:cloud-dns", form: "square", label: "Cloud DNS", h: 52 }
+            LB@{ icon: "gcp:cloud-load-balancing", form: "square", label: "HTTPS LB + managed cert", h: 52 }
+            ARMOR@{ icon: "gcp:cloud-armor", form: "square", label: "Cloud Armor per-IP throttle", h: 52 }
+            IAP@{ icon: "gcp:identity-aware-proxy", form: "square", label: "IAP admin routes only", h: 52 }
+        end
+        subgraph COMPUTE["Compute"]
+            RUN@{ icon: "gcp:cloud-run", form: "square", label: "Cloud Run - Next.js keyless SA", h: 52 }
+            SCH@{ icon: "gcp:cloud-scheduler", form: "square", label: "Cloud Scheduler daily report, OIDC", h: 52 }
+        end
+        subgraph DATA["Data and AI"]
+            FS@{ icon: "gcp:firestore", form: "square", label: "Firestore tenants, chats, usage", h: 52 }
+            GCS@{ icon: "gcp:cloud-storage", form: "square", label: "Uploads bucket tenant-prefixed", h: 52 }
+            VX@{ icon: "gcp:vertexai", form: "square", label: "Vertex AI Gemini + Search grounding", h: 52 }
+        end
+    end
+
+    CU -->|"/c/(slug)"| LB
+    AD -->|"/admin"| LB
+    DNS -.-> LB
+    LB --> ARMOR --> RUN
+    LB --> IAP --> RUN
+    RUN --> FS
+    RUN --> GCS
+    RUN --> VX
+    SCH -.->|"POST /api/jobs/daily-report"| RUN

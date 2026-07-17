@@ -1,0 +1,31 @@
+# deps / build
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# env & secrets — templates live in .env.example only
+.env
+.env.*
+!.env.example
+
+# test artifacts
+playwright-report/
+test-results/
+.firestore-emulator/
+
+# terraform
+infra/.terraform/
+infra/*.tfstate*
+infra/.terraform.lock.hcl
+infra/tfplan
+
+# 部署参数（真实项目/域名/管理员不入库；模板见 *.example）
+infra/terraform.tfvars
+deploy.env
+
+# misc
+.DS_Store
+*.log
